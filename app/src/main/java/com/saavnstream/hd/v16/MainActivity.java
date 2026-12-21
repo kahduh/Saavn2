@@ -73,11 +73,13 @@ public class MainActivity extends AppCompatActivity {
             public void onReceive(Context context, Intent intent) {
                 if (intent == null || webView == null) return;
                 String action = intent.getAction();
-                String jsAction = null;
+                final String jsAction;
                 if (MediaPlaybackService.ACTION_START.equals(action)) jsAction = "play";
                 else if (MediaPlaybackService.ACTION_STOP.equals(action)) jsAction = "pause";
                 else if (MediaPlaybackService.ACTION_NEXT.equals(action)) jsAction = "next";
                 else if (MediaPlaybackService.ACTION_PREV.equals(action)) jsAction = "prev";
+                else jsAction = null;
+
                 if (jsAction != null) {
                     webView.post(() -> webView.evaluateJavascript(
                             "if(window.WebToApkOnMediaAction){window.WebToApkOnMediaAction('" + jsAction + "');}",
@@ -150,4 +152,3 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 }
-
