@@ -6,613 +6,618 @@
   <title>SaavnStream HD v16</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-2: #1b2434;
-      --text: #f3f6fb;
-      --muted: #9aa7bd;
-      --accent: #ff6b2b;
-      --accent-2: #ffb347;
-      --border: rgba(255,255,255,0.08);
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --ink: #141821;
+      --muted: #5d6778;
+      --brand: #2bc5b4;
+      --brand-dark: #159a8c;
+      --line: #e5e9f0;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      padding-bottom: 170px;
+      color: var(--ink);
+      padding-bottom: 132px;
     }
-    header {
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(11,15,23,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
     }
-    .brand-row {
+    .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .brand {
+    .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 17px;
+      font-size: 18px;
     }
-    .badge {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b0f17;
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .pill {
       font-size: 11px;
-      font-weight: 900;
-      padding: 2px 7px;
+      font-weight: 700;
+      background: #e6faf7;
+      color: var(--brand-dark);
+      padding: 3px 8px;
       border-radius: 999px;
     }
-    .search-box { margin-top: 10px; display: flex; gap: 8px; }
-    input[type="search"] {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 12px;
+    .actions-top { display: flex; gap: 6px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.teal {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .search-wrap { margin-top: 9px; }
+    .search-wrap input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #f2f4f8;
+      border-radius: 999px;
+      padding: 9px 14px;
       font-size: 14px;
       outline: none;
     }
-    .tabs {
+    .nav {
       display: flex;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 10px 14px 4px;
       overflow-x: auto;
-      border-bottom: 1px solid var(--border);
     }
-    .tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--accent);
-      color: #0b0f17;
-      border-color: transparent;
-    }
-    main { padding: 14px; }
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 4px 0 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b0f17;
+    .nav button {
       border: none;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 4px;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
       cursor: pointer;
     }
-    .card .tag { font-size: 11px; color: var(--accent-2); font-weight: 700; }
-    .card .title { font-size: 14px; font-weight: 700; margin-top: 4px; }
-    .card .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .track-list { display: flex; flex-direction: column; gap: 8px; }
-    .track {
+    .nav button.active {
+      color: var(--ink);
+      border-bottom-color: var(--brand);
+    }
+    main { padding: 10px 14px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0 8px;
+    }
+    .sec-title { font-size: 16px; font-weight: 800; }
+    .sec-sub { font-size: 12px; color: var(--muted); }
+    .h-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .tile {
+      width: 136px;
+      flex: 0 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      background: linear-gradient(135deg, #1b2838, #159a8c);
+    }
+    .tile-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tile-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .song-list { display: flex; flex-direction: column; gap: 8px; }
+    .song-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 8px 10px;
+      cursor: pointer;
     }
-    .track-main { flex: 1; min-width: 0; cursor: pointer; }
-    .track-title {
+    .mini-art {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      background: linear-gradient(135deg, #1f3b4d, #2bc5b4);
+    }
+    .song-meta { flex: 1; min-width: 0; }
+    .song-title {
       font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .track-artist {
+    .song-artist {
       font-size: 12px;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .track-actions { display: flex; gap: 6px; }
-    .fx-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      margin-bottom: 10px;
     }
-    .slider-row { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
-    .mini-player {
+    .slider-box { margin-bottom: 12px; }
+    .slider-box label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .slider-box input { width: 100%; accent-color: var(--brand); }
+    .dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 30;
-      background: rgba(19,26,38,0.97);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px 12px;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      padding: 8px 12px 10px;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
     }
-    .mp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .mp-controls { display: flex; gap: 8px; align-items: center; }
-    .seek { width: 100%; margin-top: 8px; accent-color: var(--accent); }
+    .dock-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .dock-btns { display: flex; gap: 6px; align-items: center; }
+    .dock-seek { width: 100%; margin-top: 6px; accent-color: var(--brand); }
     .hidden { display: none; }
-    .note { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .note { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand-row">
-      <div class="brand">
-        <span>SaavnStream HD</span>
-        <span class="badge">v16 IN-APP</span>
+  <div class="topbar">
+    <div class="top-row">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        <span>SaavnStream</span>
+        <span class="pill">v16</span>
       </div>
-      <label class="btn primary">
-        + Local MP3
-        <input id="fileInput" type="file" accept="audio/*" multiple class="hidden" />
-      </label>
+      <div class="actions-top">
+        <label class="btn teal">
+          + Vault MP3
+          <input id="mp3Input" type="file" accept="audio/*" multiple class="hidden" />
+        </label>
+      </div>
     </div>
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Indian songs, Punjabi, Haryanvi, Lofi search karein..." />
+    <div class="search-wrap">
+      <input id="qInput" type="search" placeholder="Search songs, Punjabi, Hindi, Haryanvi, Hollywood..." />
     </div>
-  </header>
-
-  <nav class="tabs">
-    <button class="tab active" data-tab="home">Indian Home</button>
-    <button class="tab" data-tab="vault">In-App Vault</button>
-    <button class="tab" data-tab="fx">Bass & 8D</button>
-  </nav>
+    <div class="nav">
+      <button class="active" data-view="home">Home</button>
+      <button data-view="vault">In-App Vault</button>
+      <button data-view="fx">Bass & 8D</button>
+    </div>
+  </div>
 
   <main>
-    <section id="tab-home">
-      <div class="section-title">
-        <span>Trending Indian Picks</span>
-        <span class="note" id="statusText">Ready</span>
+    <section id="view-home">
+      <div class="sec-head">
+        <div class="sec-title">New Releases</div>
+        <div class="sec-sub" id="statusLabel">80% Indian • 20% Hollywood</div>
       </div>
-      <div class="grid">
-        <div class="card" onclick="filterMood('Punjabi')">
-          <div class="tag">PUNJABI</div>
-          <div class="title">Sidhu & Aujla Vibe</div>
-          <div class="sub">High energy beats</div>
-        </div>
-        <div class="card" onclick="filterMood('Haryanvi')">
-          <div class="tag">HARYANVI</div>
-          <div class="title">DJ & Wedding Hits</div>
-          <div class="sub">Bass heavy mixes</div>
-        </div>
-        <div class="card" onclick="filterMood('Hindi')">
-          <div class="tag">BOLLYWOOD</div>
-          <div class="title">Hindi Lofi & Soul</div>
-          <div class="sub">Late night rotation</div>
-        </div>
-        <div class="card" onclick="filterMood('All')">
-          <div class="tag">ALL INDIAN</div>
-          <div class="title">Full Queue</div>
-          <div class="sub">Vault + local tracks</div>
-        </div>
+      <div class="h-row" id="newReleasesRow"></div>
+
+      <div class="sec-head">
+        <div class="sec-title">Trending Songs</div>
+        <div class="sec-sub" id="countLabel">0 tracks</div>
       </div>
-      <div class="section-title"><span>Tracks</span></div>
-      <div class="track-list" id="homeList"></div>
+      <div class="song-list" id="trendingList"></div>
     </section>
 
-    <section id="tab-vault" class="hidden">
-      <div class="fx-panel" style="margin-bottom:12px;">
-        <div class="section-title">
-          <span>In-App Offline Vault</span>
-          <button class="btn" onclick="clearVault()">Clear Vault</button>
+    <section id="view-vault" class="hidden">
+      <div class="panel">
+        <div class="sec-head" style="margin-top:0;">
+          <div class="sec-title">In-App Offline Vault</div>
+          <button class="btn" onclick="clearVault()">Clear</button>
         </div>
-        <div class="note" id="storageStats">Vault loading...</div>
-        <div class="note">Songs sirf app ke andar (IndexedDB) save hote hain; phone ki Downloads/storage me copy nahi jaati.</div>
-        <button class="btn" onclick="syncBridgeState()">Sync Notification & Bluetooth</button>
+        <div class="note" id="vaultStats">Loading vault...</div>
+        <div class="note" style="margin-top:4px;">Songs sirf app ke IndexedDB me save hote hain; phone ki Downloads/gallery me copy nahi jaate.</div>
       </div>
-      <div class="track-list" id="vaultList"></div>
+      <div class="song-list" id="vaultList"></div>
     </section>
 
-    <section id="tab-fx" class="hidden">
-      <div class="fx-panel">
-        <div class="section-title"><span>Audio FX Engine</span></div>
-        <label class="slider-row">
-          <span>Bass Boost: <strong id="bassVal">4 dB</strong></span>
-          <input id="bassSlider" type="range" min="0" max="12" value="4" />
-        </label>
-        <label class="slider-row">
-          <span>8D Surround Speed: <strong id="rate8dVal">0.12 Hz</strong></span>
-          <input id="rate8dSlider" type="range" min="0" max="40" value="12" />
-        </label>
+    <section id="view-fx" class="hidden">
+      <div class="panel">
+        <div class="sec-title" style="margin-bottom:10px;">Audio FX (Distortion-Free)</div>
+        <div class="slider-box">
+          <label><span>Bass Boost</span><span id="bassText">4 dB</span></label>
+          <input id="bassRange" type="range" min="0" max="12" value="4" />
+        </div>
+        <div class="slider-box">
+          <label><span>8D Rotation Speed</span><span id="spdText">0.12 Hz</span></label>
+          <input id="spdRange" type="range" min="2" max="35" value="12" />
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn primary" id="toggle8dBtn" onclick="toggle8D()">8D Surround: OFF</button>
-          <button class="btn" onclick="resetFx()">Reset FX</button>
+          <button class="btn teal" id="btn8d" onclick="toggle8D()">8D Surround: OFF</button>
+          <button class="btn" onclick="resetFx()">Reset</button>
+          <button class="btn" onclick="syncBridge()">Sync BT / Notif</button>
         </div>
-        <p class="note">Note: +12 dB par distortion aaye to Bass ko 4–7 dB ke beech rakhein.</p>
       </div>
     </section>
   </main>
 
-  <div class="mini-player">
-    <div class="mp-top">
+  <div class="dock">
+    <div class="dock-top">
       <div style="min-width:0;flex:1;">
-        <div class="track-title" id="npTitle">Koi track select nahi hai</div>
-        <div class="track-artist" id="npArtist">Local MP3 add karein ya Vault se chalayein</div>
+        <div class="song-title" id="dockTitle">Select a song or add Vault MP3</div>
+        <div class="song-artist" id="dockArtist">SaavnStream HD v16</div>
       </div>
-      <div class="mp-controls">
-        <button class="btn" onclick="prevTrack()">Prev</button>
-        <button class="btn primary" id="playPauseBtn" onclick="togglePlay()">Play</button>
-        <button class="btn" onclick="nextTrack()">Next</button>
+      <div class="dock-btns">
+        <button class="btn" onclick="prevSong()">Prev</button>
+        <button class="btn teal" id="dockPlay" onclick="togglePlay()">Play</button>
+        <button class="btn" onclick="nextSong()">Next</button>
       </div>
     </div>
-    <input id="seekBar" class="seek" type="range" min="0" max="100" value="0" />
+    <input id="dockSeek" class="dock-seek" type="range" min="0" max="100" value="0" />
   </div>
 
-  <audio id="audio" crossorigin="anonymous"></audio>
+  <audio id="player" crossorigin="anonymous"></audio>
 
   <script>
-    const DB_NAME = "SaavnVaultV16DB";
-    const STORE_NAME = "tracks";
-    const SAMPLE_TRACKS = [
-      { id: "s1", title: "Softly (Demo)", artist: "Karan Aujla Vibe • Punjabi", lang: "Punjabi", blob: null },
-      { id: "s2", title: "52 Bars (Demo)", artist: "Punjabi Beats • Local Ready", lang: "Punjabi", blob: null },
-      { id: "s3", title: "Desi DJ Dhamaka (Demo)", artist: "Haryanvi Wedding Mix", lang: "Haryanvi", blob: null },
-      { id: "s4", title: "Kesariya Lofi (Demo)", artist: "Hindi Acoustic • Night", lang: "Hindi", blob: null }
+    const DB_NAME = "SaavnV16Vault";
+    const STORE = "songs";
+    const CATALOG = [
+      { id: "c1", title: "Softly", artist: "Karan Aujla • Punjabi", tag: "IN", grad: "linear-gradient(135deg,#0f2027,#2c5364)", blob: null },
+      { id: "c2", title: "52 Bars", artist: "Karan Aujla • Punjabi", tag: "IN", grad: "linear-gradient(135deg,#134e5e,#71b280)", blob: null },
+      { id: "c3", title: "Desi Kalakaar", artist: "Yo Yo Honey Singh • Hindi", tag: "IN", grad: "linear-gradient(135deg,#232526,#414345)", blob: null },
+      { id: "c4", title: "52 Gaj Ka Daman", artist: "Renuka Panwar • Haryanvi", tag: "IN", grad: "linear-gradient(135deg,#1f4037,#99f2c8)", blob: null },
+      { id: "c5", title: "Blinding Lights", artist: "The Weeknd • Pop", tag: "US", grad: "linear-gradient(135deg,#141e30,#243b55)", blob: null },
+      { id: "c6", title: "As It Was", artist: "Harry Styles • Pop", tag: "US", grad: "linear-gradient(135deg,#2b5876,#4e4376)", blob: null }
     ];
 
     let db = null;
-    let vaultTracks = [];
-    let allTracks = [...SAMPLE_TRACKS];
-    let currentIndex = -1;
-    let activeLang = "All";
-    let audioCtx, sourceNode, bassFilter, pannerNode, panTimer;
-    let enable8D = false;
+    let vault = [];
+    let queue = [...CATALOG];
+    let curIdx = -1;
+    let audioCtx, srcNode, bassNode, panNode, panTimer, panPhase = 0;
+    let on8D = false;
 
-    const audio = document.getElementById("audio");
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const seekBar = document.getElementById("seekBar");
+    const player = document.getElementById("player");
+    const dockPlay = document.getElementById("dockPlay");
+    const dockSeek = document.getElementById("dockSeek");
 
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
+    function openVaultDB() {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open(DB_NAME, 1);
+        r.onupgradeneeded = (e) => {
           const d = e.target.result;
-          if (!d.objectStoreNames.contains(STORE_NAME)) {
-            d.createObjectStore(STORE_NAME, { keyPath: "id" });
-          }
+          if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: "id" });
         };
-        req.onsuccess = () => { db = req.result; resolve(db); };
-        req.onerror = () => reject(req.error);
+        r.onsuccess = () => { db = r.result; res(db); };
+        r.onerror = () => rej(r.error);
       });
     }
 
-    async function loadVault() {
-      await openDB();
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const req = tx.objectStore(STORE_NAME).getAll();
+    async function refreshVault() {
+      await openVaultDB();
+      return new Promise((res) => {
+        const tx = db.transaction(STORE, "readonly");
+        const req = tx.objectStore(STORE).getAll();
         req.onsuccess = () => {
-          vaultTracks = req.result || [];
-          allTracks = [...vaultTracks, ...SAMPLE_TRACKS];
-          renderLists();
-          updateStorageStats();
-          resolve();
+          vault = req.result || [];
+          queue = [...vault, ...CATALOG];
+          renderAll();
+          updateVaultStats();
+          res();
         };
       });
     }
 
-    function saveTrackToVault(item) {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        const req = tx.objectStore(STORE_NAME).put(item);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
+    function putVaultSong(item) {
+      return new Promise((res, rej) => {
+        const tx = db.transaction(STORE, "readwrite");
+        const req = tx.objectStore(STORE).put(item);
+        req.onsuccess = () => res();
+        req.onerror = () => rej(req.error);
       });
     }
 
-    function deleteTrackFromVault(id) {
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        const req = tx.objectStore(STORE_NAME).delete(id);
-        req.onsuccess = () => resolve();
+    function delVaultSong(id) {
+      return new Promise((res) => {
+        const tx = db.transaction(STORE, "readwrite");
+        const req = tx.objectStore(STORE).delete(id);
+        req.onsuccess = () => res();
       });
     }
 
     async function clearVault() {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).clear();
-      tx.oncomplete = () => loadVault();
+      const tx = db.transaction(STORE, "readwrite");
+      tx.objectStore(STORE).clear();
+      tx.oncomplete = () => refreshVault();
     }
 
-    async function updateStorageStats() {
-      const totalBytes = vaultTracks.reduce((sum, t) => sum + (t.size || (t.blob ? t.blob.size : 0)), 0);
-      const gb = (totalBytes / (1024 * 1024 * 1024)).toFixed(2);
-      const mb = (totalBytes / (1024 * 1024)).toFixed(1);
-      let quotaText = "";
+    async function updateVaultStats() {
+      const bytes = vault.reduce((a, b) => a + (b.size || (b.blob ? b.blob.size : 0)), 0);
+      const mb = (bytes / (1024 * 1024)).toFixed(1);
+      const gb = (bytes / (1024 * 1024 * 1024)).toFixed(2);
+      let qInfo = "";
       if (navigator.storage && navigator.storage.estimate) {
         try {
-          const est = await navigator.storage.estimate();
-          const usedGB = ((est.usage || 0) / (1024 * 1024 * 1024)).toFixed(2);
-          const quotaGB = ((est.quota || 0) / (1024 * 1024 * 1024)).toFixed(1);
-          quotaText = ` • App Quota: ${usedGB} / ${quotaGB} GB`;
+          const e = await navigator.storage.estimate();
+          qInfo = ` • Quota: ${((e.usage || 0) / (1024 ** 3)).toFixed(2)} / ${((e.quota || 0) / (1024 ** 3)).toFixed(1)} GB`;
         } catch (_) {}
       }
-      document.getElementById("storageStats").textContent =
-        `${vaultTracks.length} tracks in Vault • ${mb} MB (${gb} GB)${quotaText}`;
+      document.getElementById("vaultStats").textContent = `${vault.length} songs saved in app • ${mb} MB (${gb} GB)${qInfo}`;
     }
 
-    document.querySelectorAll(".tab").forEach(btn => {
+    document.querySelectorAll(".nav button").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        const tab = btn.dataset.tab;
+        const v = btn.dataset.view;
         ["home", "vault", "fx"].forEach(id => {
-          document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
+          document.getElementById("view-" + id).classList.toggle("hidden", id !== v);
         });
       });
     });
 
-    document.getElementById("fileInput").addEventListener("change", async (e) => {
+    document.getElementById("mp3Input").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      document.getElementById("statusText").textContent = `Saving ${files.length}...`;
+      document.getElementById("statusLabel").textContent = `Saving ${files.length}...`;
       for (const f of files) {
-        const id = "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-        await saveTrackToVault({
-          id,
+        await putVaultSong({
+          id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           title: f.name.replace(/\.[^/.]+$/, ""),
           artist: "In-App Vault • Offline",
-          lang: "Local",
+          tag: "MP3",
           size: f.size,
+          grad: "linear-gradient(135deg,#159a8c,#0f2027)",
           blob: f
         });
       }
-      await loadVault();
-      document.getElementById("statusText").textContent = "Saved in Vault";
-      playTrack(0);
+      await refreshVault();
+      document.getElementById("statusLabel").textContent = "Saved in Vault";
+      playAt(0);
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderLists);
+    document.getElementById("qInput").addEventListener("input", renderAll);
 
-    function filterMood(lang) {
-      activeLang = lang;
-      renderLists();
+    function filteredQueue() {
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      if (!q) return queue;
+      return queue.filter(s => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
     }
 
-    function filteredTracks() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      return allTracks.filter(t => {
-        const langOk = activeLang === "All" || t.lang === activeLang || t.lang === "Local";
-        const qOk = !q || t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q);
-        return langOk && qOk;
-      });
-    }
+    function renderAll() {
+      const list = filteredQueue();
+      document.getElementById("countLabel").textContent = `${list.length} tracks`;
 
-    function renderLists() {
-      const list = filteredTracks();
-      document.getElementById("homeList").innerHTML = list.map((t) => {
-        const idx = allTracks.indexOf(t);
-        return `<div class="track" onclick="playTrack(${idx})">
-          <div class="track-main">
-            <div class="track-title">${escapeHtml(t.title)}</div>
-            <div class="track-artist">${escapeHtml(t.artist)}</div>
-          </div>
-          <div class="track-actions"><span class="btn">${t.blob ? "Play" : "Add"}</span></div>
+      document.getElementById("newReleasesRow").innerHTML = list.slice(0, 6).map(s => {
+        const idx = queue.indexOf(s);
+        return `<div class="tile" onclick="playAt(${idx})">
+          <div class="thumb" style="background:${s.grad}">${esc(s.tag)}</div>
+          <div class="tile-title">${esc(s.title)}</div>
+          <div class="tile-sub">${esc(s.artist)}</div>
         </div>`;
-      }).join("") || '<div class="note">Koi track nahi mila.</div>';
+      }).join("");
 
-      document.getElementById("vaultList").innerHTML = vaultTracks.map((t) => {
-        const idx = allTracks.indexOf(t);
-        const mb = ((t.size || (t.blob ? t.blob.size : 0)) / (1024 * 1024)).toFixed(1);
-        return `<div class="track" onclick="playTrack(${idx})">
-          <div class="track-main">
-            <div class="track-title">${escapeHtml(t.title)}</div>
-            <div class="track-artist">${mb} MB • In-App Vault</div>
+      document.getElementById("trendingList").innerHTML = list.map(s => {
+        const idx = queue.indexOf(s);
+        return `<div class="song-row" onclick="playAt(${idx})">
+          <div class="mini-art" style="background:${s.grad}">${esc(s.tag)}</div>
+          <div class="song-meta">
+            <div class="song-title">${esc(s.title)}</div>
+            <div class="song-artist">${esc(s.artist)}</div>
           </div>
-          <div class="track-actions">
-            <button class="btn" onclick="event.stopPropagation();removeVaultItem('${t.id}')">Del</button>
-          </div>
+          <span class="btn">${s.blob ? "Play" : "Add"}</span>
         </div>`;
-      }).join("") || '<div class="note">Vault khali hai. + Local MP3 se songs add karein.</div>';
+      }).join("");
+
+      document.getElementById("vaultList").innerHTML = vault.map(s => {
+        const idx = queue.indexOf(s);
+        const mb = ((s.size || (s.blob ? s.blob.size : 0)) / (1024 * 1024)).toFixed(1);
+        return `<div class="song-row" onclick="playAt(${idx})">
+          <div class="mini-art" style="background:${s.grad}">MP3</div>
+          <div class="song-meta">
+            <div class="song-title">${esc(s.title)}</div>
+            <div class="song-artist">${mb} MB • In-App Vault</div>
+          </div>
+          <button class="btn" onclick="event.stopPropagation();removeSong('${s.id}')">Del</button>
+        </div>`;
+      }).join("") || '<div class="note">Vault khali hai. + Vault MP3 se songs add karein.</div>';
     }
 
-    async function removeVaultItem(id) {
-      await deleteTrackFromVault(id);
-      await loadVault();
+    async function removeSong(id) {
+      await delVaultSong(id);
+      await refreshVault();
     }
 
-    function setupAudioFx() {
+    function ensureFx() {
       if (audioCtx) return;
       const Ctx = window.AudioContext || window.webkitAudioContext;
       audioCtx = new Ctx();
-      sourceNode = audioCtx.createMediaElementSource(audio);
-      bassFilter = audioCtx.createBiquadFilter();
-      bassFilter.type = "lowshelf";
-      bassFilter.frequency.value = 180;
-      bassFilter.gain.value = Number(document.getElementById("bassSlider").value);
-      pannerNode = audioCtx.createStereoPanner();
-      sourceNode.connect(bassFilter);
-      bassFilter.connect(pannerNode);
-      pannerNode.connect(audioCtx.destination);
+      srcNode = audioCtx.createMediaElementSource(player);
+      bassNode = audioCtx.createBiquadFilter();
+      bassNode.type = "lowshelf";
+      bassNode.frequency.value = 175;
+      bassNode.gain.value = Number(document.getElementById("bassRange").value);
+      panNode = audioCtx.createStereoPanner();
+      srcNode.connect(bassNode);
+      bassNode.connect(panNode);
+      panNode.connect(audioCtx.destination);
     }
 
     function toggle8D() {
-      enable8D = !enable8D;
-      document.getElementById("toggle8dBtn").textContent = `8D Surround: ${enable8D ? "ON" : "OFF"}`;
-      if (enable8D) {
-        setupAudioFx();
-        let phase = 0;
-        clearInterval(panTimer);
+      on8D = !on8D;
+      document.getElementById("btn8d").textContent = `8D Surround: ${on8D ? "ON" : "OFF"}`;
+      clearInterval(panTimer);
+      if (on8D) {
+        ensureFx();
         panTimer = setInterval(() => {
-          const speed = Number(document.getElementById("rate8dSlider").value) / 100;
-          phase += speed;
-          if (pannerNode) pannerNode.pan.value = Math.sin(phase) * 0.85;
+          const spd = Number(document.getElementById("spdRange").value) / 100;
+          panPhase += spd;
+          if (panNode) panNode.pan.value = Math.sin(panPhase) * 0.8;
         }, 50);
-      } else {
-        clearInterval(panTimer);
-        if (pannerNode) pannerNode.pan.value = 0;
+      } else if (panNode) {
+        panNode.pan.value = 0;
       }
     }
 
     function resetFx() {
-      enable8D = false;
+      on8D = false;
       clearInterval(panTimer);
-      document.getElementById("bassSlider").value = 0;
-      document.getElementById("rate8dSlider").value = 12;
-      document.getElementById("bassVal").textContent = "0 dB";
-      document.getElementById("toggle8dBtn").textContent = "8D Surround: OFF";
-      if (bassFilter) bassFilter.gain.value = 0;
-      if (pannerNode) pannerNode.pan.value = 0;
+      document.getElementById("bassRange").value = 0;
+      document.getElementById("spdRange").value = 12;
+      document.getElementById("bassText").textContent = "0 dB";
+      document.getElementById("btn8d").textContent = "8D Surround: OFF";
+      if (bassNode) bassNode.gain.value = 0;
+      if (panNode) panNode.pan.value = 0;
     }
 
-    document.getElementById("bassSlider").addEventListener("input", (e) => {
-      const val = Number(e.target.value);
-      document.getElementById("bassVal").textContent = `${val} dB`;
-      setupAudioFx();
-      if (bassFilter) bassFilter.gain.value = val;
+    document.getElementById("bassRange").addEventListener("input", e => {
+      const v = Number(e.target.value);
+      document.getElementById("bassText").textContent = `${v} dB`;
+      ensureFx();
+      if (bassNode) bassNode.gain.value = v;
     });
 
-    document.getElementById("rate8dSlider").addEventListener("input", (e) => {
-      const hz = (Number(e.target.value) / 100).toFixed(2);
-      document.getElementById("rate8dVal").textContent = `${hz} Hz`;
+    document.getElementById("spdRange").addEventListener("input", e => {
+      document.getElementById("spdText").textContent = `${(Number(e.target.value) / 100).toFixed(2)} Hz`;
     });
 
-    function playTrack(idx) {
-      const t = allTracks[idx];
-      if (!t) return;
-      currentIndex = idx;
-      document.getElementById("npTitle").textContent = t.title;
-      document.getElementById("npArtist").textContent = t.artist;
-      if (!t.blob) {
-        document.getElementById("fileInput").click();
+    function playAt(idx) {
+      const s = queue[idx];
+      if (!s) return;
+      curIdx = idx;
+      document.getElementById("dockTitle").textContent = s.title;
+      document.getElementById("dockArtist").textContent = s.artist;
+      if (!s.blob) {
+        document.getElementById("mp3Input").click();
         return;
       }
-      setupAudioFx();
+      ensureFx();
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-      if (audio.src && audio.src.startsWith("blob:")) URL.revokeObjectURL(audio.src);
-      audio.src = URL.createObjectURL(t.blob);
-      audio.play().then(() => {
-        playPauseBtn.textContent = "Pause";
-        document.getElementById("statusText").textContent = "Playing";
-        notifyNativeTrack(t);
-        notifyNativeState(true);
+      if (player.src && player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
+      player.src = URL.createObjectURL(s.blob);
+      player.play().then(() => {
+        dockPlay.textContent = "Pause";
+        pushBridge(s, true);
       });
     }
 
     function togglePlay() {
-      if (currentIndex === -1 && vaultTracks.length) { playTrack(0); return; }
-      if (!audio.src) { document.getElementById("fileInput").click(); return; }
-      if (audio.paused) {
-        setupAudioFx();
+      if (curIdx === -1 && vault.length) { playAt(0); return; }
+      if (!player.src) { document.getElementById("mp3Input").click(); return; }
+      if (player.paused) {
+        ensureFx();
         if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-        audio.play().then(() => { playPauseBtn.textContent = "Pause"; notifyNativeState(true); });
+        player.play().then(() => { dockPlay.textContent = "Pause"; pushBridge(queue[curIdx], true); });
       } else {
-        audio.pause();
-        playPauseBtn.textContent = "Play";
-        notifyNativeState(false);
+        player.pause();
+        dockPlay.textContent = "Play";
+        pushBridge(queue[curIdx], false);
       }
     }
 
-    function nextTrack() {
-      const playable = allTracks.filter(t => t.blob);
+    function nextSong() {
+      const playable = queue.filter(s => s.blob);
       if (!playable.length) return;
-      const cur = allTracks[currentIndex];
-      const i = playable.indexOf(cur);
-      const next = playable[(i + 1) % playable.length];
-      playTrack(allTracks.indexOf(next));
+      const i = playable.indexOf(queue[curIdx]);
+      playAt(queue.indexOf(playable[(i + 1) % playable.length]));
     }
 
-    function prevTrack() {
-      const playable = allTracks.filter(t => t.blob);
+    function prevSong() {
+      const playable = queue.filter(s => s.blob);
       if (!playable.length) return;
-      const cur = allTracks[currentIndex];
-      const i = playable.indexOf(cur);
-      const prev = playable[(i - 1 + playable.length) % playable.length];
-      playTrack(allTracks.indexOf(prev));
+      const i = playable.indexOf(queue[curIdx]);
+      playAt(queue.indexOf(playable[(i - 1 + playable.length) % playable.length]));
     }
 
-    audio.addEventListener("timeupdate", () => {
-      if (!audio.duration) return;
-      seekBar.value = Math.floor((audio.currentTime / audio.duration) * 100);
+    player.addEventListener("timeupdate", () => {
+      if (!player.duration) return;
+      dockSeek.value = Math.floor((player.currentTime / player.duration) * 100);
     });
-    audio.addEventListener("ended", nextTrack);
-    seekBar.addEventListener("input", () => {
-      if (!audio.duration) return;
-      audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
+    player.addEventListener("ended", nextSong);
+    dockSeek.addEventListener("input", () => {
+      if (!player.duration) return;
+      player.currentTime = (Number(dockSeek.value) / 100) * player.duration;
     });
 
-    function notifyNativeTrack(t) {
+    function pushBridge(s, playing) {
       try {
-        if (window.SaavnNativeBridge && window.SaavnNativeBridge.onTrackChange) {
-          window.SaavnNativeBridge.onTrackChange(JSON.stringify({ title: t.title, artist: t.artist }));
+        if (window.SaavnNativeBridge) {
+          if (s && window.SaavnNativeBridge.onTrackChange) {
+            window.SaavnNativeBridge.onTrackChange(JSON.stringify({ title: s.title, artist: s.artist }));
+          }
+          if (window.SaavnNativeBridge.onPlaybackState) {
+            window.SaavnNativeBridge.onPlaybackState(!!playing, Math.floor((player.currentTime || 0) * 1000), Math.floor((player.duration || 0) * 1000));
+          }
         }
       } catch (_) {}
     }
 
-    function notifyNativeState(isPlaying) {
-      try {
-        if (window.SaavnNativeBridge && window.SaavnNativeBridge.onPlaybackState) {
-          window.SaavnNativeBridge.onPlaybackState(!!isPlaying, Math.floor((audio.currentTime || 0) * 1000), Math.floor((audio.duration || 0) * 1000));
-        }
-      } catch (_) {}
-    }
-
-    function syncBridgeState() {
-      const t = allTracks[currentIndex] || { title: "SaavnStream HD v16", artist: "Background Audio Active" };
-      notifyNativeTrack(t);
-      notifyNativeState(!audio.paused);
-    }
+    function syncBridge() { pushBridge(queue[curIdx] || { title: "SaavnStream HD v16", artist: "Background Audio Active" }, !player.paused); }
 
     window.WebToApkOnMediaAction = function(action) {
-      if (action === "play" && audio.paused) togglePlay();
-      else if (action === "pause" && !audio.paused) togglePlay();
-      else if (action === "next") nextTrack();
-      else if (action === "prev") prevTrack();
+      if (action === "play" && player.paused) togglePlay();
+      else if (action === "pause" && !player.paused) togglePlay();
+      else if (action === "next") nextSong();
+      else if (action === "prev") prevSong();
     };
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    function esc(v) {
+      return String(v).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    loadVault();
+    refreshVault();
   </script>
 </body>
 </html>
