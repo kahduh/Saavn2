@@ -2,7 +2,10 @@ package com.saavnstream.hd.v16;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -22,6 +25,7 @@ import org.json.JSONObject;
 
 public class MainActivity extends AppCompatActivity {
     private WebView webView;
+    private BroadcastReceiver mediaControlReceiver;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -64,7 +68,49 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        mediaControlReceiver = new BroadcastReceiver() {
+            @Override
+            public void onReceive(Context context, Intent intent) {
+                if (intent == null || webView == null) return;
+                String action = intent.getAction();
+                String jsAction = null;
+                if (MediaPlaybackService.ACTION_START.equals(action)) jsAction = "play";
+                else if (MediaPlaybackService.ACTION_STOP.equals(action)) jsAction = "pause";
+                else if (MediaPlaybackService.ACTION_NEXT.equals(action)) jsAction = "next";
+                else if (MediaPlaybackService.ACTION_PREV.equals(action)) jsAction = "prev";
+                if (jsAction != null) {
+                    webView.post(() -> webView.evaluateJavascript(
+                            "if(window.WebToApkOnMediaAction){window.WebToApkOnMediaAction('" + jsAction + "');}",
+                            null
+                    ));
+                }
+            }
+        };
+
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(MediaPlaybackService.ACTION_START);
+        filter.addAction(MediaPlaybackService.ACTION_STOP);
+        filter.addAction(MediaPlaybackService.ACTION_NEXT);
+        filter.addAction(MediaPlaybackService.ACTION_PREV);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(mediaControlReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(mediaControlReceiver, filter);
+        }
+
         webView.loadUrl("file:///android_asset/index.html");
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (mediaControlReceiver != null) {
+            try {
+                unregisterReceiver(mediaControlReceiver);
+            } catch (Exception ignored) {}
+            mediaControlReceiver = null;
+        }
+        super.onDestroy();
     }
 
     public class NativeBridge {
@@ -104,3 +150,4 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 }
+
