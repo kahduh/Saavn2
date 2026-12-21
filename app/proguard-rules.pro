@@ -1,0 +1,1 @@
+-keep class com.saavnstream.hd.v16.** { *; }
