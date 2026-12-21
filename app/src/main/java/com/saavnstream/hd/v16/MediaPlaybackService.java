@@ -19,6 +19,8 @@ public class MediaPlaybackService extends Service {
     public static final int NOTIF_ID = 101;
     public static final String ACTION_START = "com.saavnstream.hd.v16.START";
     public static final String ACTION_STOP = "com.saavnstream.hd.v16.STOP";
+    public static final String ACTION_NEXT = "com.saavnstream.hd.v16.NEXT";
+    public static final String ACTION_PREV = "com.saavnstream.hd.v16.PREV";
 
     private MediaSessionCompat mediaSession;
     private PowerManager.WakeLock wakeLock;
@@ -28,6 +30,33 @@ public class MediaPlaybackService extends Service {
         super.onCreate();
         createNotificationChannel();
         mediaSession = new MediaSessionCompat(this, "SaavnStreamSession");
+        mediaSession.setFlags(
+                MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS |
+                MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS
+        );
+        mediaSession.setCallback(new MediaSessionCompat.Callback() {
+            @Override
+            public void onPlay() {
+                updatePlaybackState(PlaybackStateCompat.STATE_PLAYING);
+                sendControlBroadcast(ACTION_START);
+            }
+
+            @Override
+            public void onPause() {
+                updatePlaybackState(PlaybackStateCompat.STATE_PAUSED);
+                sendControlBroadcast(ACTION_STOP);
+            }
+
+            @Override
+            public void onSkipToNext() {
+                sendControlBroadcast(ACTION_NEXT);
+            }
+
+            @Override
+            public void onSkipToPrevious() {
+                sendControlBroadcast(ACTION_PREV);
+            }
+        });
         mediaSession.setActive(true);
         updatePlaybackState(PlaybackStateCompat.STATE_PLAYING);
 
@@ -38,9 +67,16 @@ public class MediaPlaybackService extends Service {
         }
     }
 
+    private void sendControlBroadcast(String action) {
+        Intent i = new Intent(action);
+        i.setPackage(getPackageName());
+        sendBroadcast(i);
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
+            updatePlaybackState(PlaybackStateCompat.STATE_PAUSED);
             releaseWakeLock();
             stopForeground(true);
             stopSelf();
@@ -52,6 +88,7 @@ public class MediaPlaybackService extends Service {
         String artist = (intent != null && intent.getStringExtra("artist") != null)
                 ? intent.getStringExtra("artist") : "Background Audio Active";
 
+        updatePlaybackState(PlaybackStateCompat.STATE_PLAYING);
         acquireWakeLock();
         startForeground(NOTIF_ID, buildNotification(title, artist));
         return START_STICKY;
@@ -124,6 +161,7 @@ public class MediaPlaybackService extends Service {
     public void onDestroy() {
         releaseWakeLock();
         if (mediaSession != null) {
+            mediaSession.setActive(false);
             mediaSession.release();
         }
         super.onDestroy();
