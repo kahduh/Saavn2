@@ -1,623 +1,312 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en" class="paper">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SaavnStream HD v16</title>
-  <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --ink: #141821;
-      --muted: #5d6778;
-      --brand: #2bc5b4;
-      --brand-dark: #159a8c;
-      --line: #e5e9f0;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 132px;
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #ffffff;
-      border-bottom: 1px solid var(--line);
-      padding: 10px 14px;
-    }
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 18px;
-    }
-    .logo-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--brand);
-    }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      background: #e6faf7;
-      color: var(--brand-dark);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .actions-top { display: flex; gap: 6px; }
-    .btn {
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn.teal {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
-    }
-    .search-wrap { margin-top: 9px; }
-    .search-wrap input {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: #f2f4f8;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 14px;
-      outline: none;
-    }
-    .nav {
-      display: flex;
-      gap: 8px;
-      padding: 10px 14px 4px;
-      overflow-x: auto;
-    }
-    .nav button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 14px;
-      padding: 6px 4px;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .nav button.active {
-      color: var(--ink);
-      border-bottom-color: var(--brand);
-    }
-    main { padding: 10px 14px; }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 12px 0 8px;
-    }
-    .sec-title { font-size: 16px; font-weight: 800; }
-    .sec-sub { font-size: 12px; color: var(--muted); }
-    .h-row {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-    .tile {
-      width: 136px;
-      flex: 0 0 auto;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 8px;
-      cursor: pointer;
-    }
-    .thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      display: flex;
-      align-items: flex-end;
-      padding: 8px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 12px;
-      background: linear-gradient(135deg, #1b2838, #159a8c);
-    }
-    .tile-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 7px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tile-sub {
-      font-size: 11px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .song-list { display: flex; flex-direction: column; gap: 8px; }
-    .song-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 10px;
-      cursor: pointer;
-    }
-    .mini-art {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      background: linear-gradient(135deg, #1f3b4d, #2bc5b4);
-    }
-    .song-meta { flex: 1; min-width: 0; }
-    .song-title {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .song-artist {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .slider-box { margin-bottom: 12px; }
-    .slider-box label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-    .slider-box input { width: 100%; accent-color: var(--brand); }
-    .dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 30;
-      background: #ffffff;
-      border-top: 1px solid var(--line);
-      padding: 8px 12px 10px;
-      box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
-    }
-    .dock-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .dock-btns { display: flex; gap: 6px; align-items: center; }
-    .dock-seek { width: 100%; margin-top: 6px; accent-color: var(--brand); }
-    .hidden { display: none; }
-    .note { font-size: 12px; color: var(--muted); }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#FAF7F0"/>
+<title>SaavnStream HD v12 — Audio-Only</title>
+<style>
+:root{--bg:#f6f6f6;--card:#fff;--elev:#f1f5f9;--bd:#e2e8f0;--tx:#0f172a;--mut:#64748b;--ac:#2BC5B4;--ac2:#127B70;--amb:#d97706;--rose:#e11d48;--ok:#059669;--bar:rgba(255,255,255,.96)}
+html.paper{--bg:#FAF7F0;--card:#FFFDF8;--elev:#F1ECE0;--bd:#DDD4C1;--tx:#1D1B18;--mut:#6B6559;--ac:#2BC5B4;--ac2:#127B70;--bar:rgba(252,249,242,.96)}
+html.dark{--bg:#0D1017;--card:#151A24;--elev:#1E2533;--bd:#283142;--tx:#F1F5F9;--mut:#94A3B8;--ac:#2BC5B4;--ac2:#2BC5B4;--bar:rgba(13,16,23,.96)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100dvh;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--tx)}
+html.paper body{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(128,114,92,.06) 28px)}
+button,input{font:inherit;color:inherit;margin:0}
+button{cursor:pointer;border:0;background:none;padding:0}
+img{display:block;max-width:100%}
+.app{display:flex;flex-direction:column;height:100dvh}
+.top{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bar);border-bottom:1px solid var(--bd);flex-shrink:0;z-index:10}
+.logo{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1FA394,#2BC5B4);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sw{flex:1;position:relative;min-width:0}
+.sw input{width:100%;padding:8px 28px 8px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--elev);font-size:13px;outline:none}
+.sw input:focus{border-color:var(--ac);background:var(--card)}
+.xb{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mut);padding:2px 5px}
+.pill{padding:6px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--card);font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.pill.ac{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pill.soft{background:rgba(43,197,180,.14);color:var(--ac2);border-color:rgba(43,197,180,.35)}
+.pill.warn{background:rgba(245,158,11,.15);color:var(--amb);border-color:rgba(245,158,11,.4)}
+.pill.ok{background:rgba(16,185,129,.15);color:var(--ok);border-color:rgba(16,185,129,.4)}
+.pill.err{background:rgba(244,63,94,.14);color:var(--rose);border-color:rgba(244,63,94,.35)}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 150px}
+.sec{margin-bottom:18px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.sh h2{margin:0;font-size:16px;font-weight:800}
+.mut{color:var(--mut);font-size:11px;font-weight:600}
+.hero{background:var(--card);border:1.5px solid rgba(43,197,180,.45);border-radius:20px;padding:13px;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.04)}
+.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.wr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card{width:138px;flex-shrink:0;cursor:pointer}
+.ab{position:relative;width:138px;height:138px;border-radius:16px;overflow:hidden;background:var(--elev);border:1px solid var(--bd)}
+.ab img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:6px;left:6px;padding:2px 6px;border-radius:999px;font-size:9px;font-weight:800;background:rgba(0,0,0,.78);color:#fff}
+.tag.prev{background:#f59e0b}
+.tag.r{left:auto;right:6px;background:var(--rose)}
+.tag.ok{left:auto;right:6px;background:var(--ac)}
+.ov{position:absolute;inset:auto 0 0 0;padding:6px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.ov button,.ov span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.65)}
+.ov .pl{background:var(--ac)}
+.ct{font-size:12px;font-weight:800;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--bd);margin-bottom:8px;cursor:pointer}
+.sr img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--elev)}
+.sr .info,.mini .info{flex:1;min-width:0}
+.sr .t,.mini .t{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr .s,.mini .s{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{padding:6px 8px;border-radius:10px;background:var(--elev);font-size:12px;font-weight:800;flex-shrink:0}
+.ban{padding:10px;border-radius:12px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:var(--amb);font-size:11px;margin:8px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.mini{position:fixed;left:0;right:0;bottom:56px;background:var(--bar);border-top:1px solid var(--bd);z-index:20;backdrop-filter:blur(12px)}
+.prog{height:4px;background:var(--elev);width:100%;cursor:pointer}
+.prog>div{height:100%;width:0;background:var(--ac)}
+.mi{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.mini img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--elev)}
+.playb{width:38px;height:38px;border-radius:50%;background:var(--ac);color:#fff;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+nav{position:fixed;left:0;right:0;bottom:0;height:56px;background:var(--bar);border-top:1px solid var(--bd);display:flex;z-index:20}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:700;color:var(--mut)}
+nav button.on{color:var(--ac2);font-weight:900}
+.hide{display:none!important}
+.drw{position:fixed;inset:0;background:var(--bg);z-index:40;display:flex;flex-direction:column;padding:12px 14px 20px;overflow-y:auto}
+html.paper .drw{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 30px,rgba(128,114,92,.05) 31px)}
+.tabs{display:flex;background:var(--elev);padding:3px;border-radius:999px;gap:2px;flex:1;max-width:340px;margin:0 auto}
+.tabs button{flex:1;padding:6px 4px;border-radius:999px;font-size:11px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:var(--ac);color:#fff}
+.fart{width:230px;height:230px;border-radius:24px;object-fit:cover;margin:14px auto;box-shadow:0 16px 36px rgba(0,0,0,.2);border:1px solid var(--bd);background:var(--elev)}
+.crow{display:flex;align-items:center;justify-content:space-around;margin:12px 0}
+.bplay{width:62px;height:62px;border-radius:50%;background:var(--ac);color:#fff;font-size:24px;font-weight:900;box-shadow:0 8px 24px rgba(43,197,180,.4)}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.chip{padding:8px 6px;border-radius:10px;background:var(--elev);font-size:11px;font-weight:800;border:1px solid var(--bd)}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=range]{width:100%;accent-color:#2BC5B4;cursor:pointer}
+.orb{position:relative;height:10px;border-radius:999px;background:rgba(128,128,128,.22);margin:6px 0}
+.orb>i{position:absolute;top:50%;left:50%;width:12px;height:12px;border-radius:50%;background:var(--ac);transform:translate(-50%,-50%)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;display:flex;align-items:center;justify-content:center;padding:14px}
+.mc{width:100%;max-width:440px;max-height:88dvh;overflow-y:auto;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;color:var(--tx)}
+.inp{width:100%;padding:9px 12px;border-radius:11px;border:1px solid var(--bd);background:var(--elev);font-size:12px;outline:none;margin:6px 0}
+.mr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--elev);margin-bottom:6px;font-size:11px;cursor:pointer}
+.mr .u{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:rgba(24,24,27,.95);color:#fff;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;z-index:80;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--ac)}
+.bok{color:var(--ok);font-weight:800}.berr{color:var(--rose);font-weight:800}.bmut{color:var(--mut);font-weight:700}
+.lyr{white-space:pre-line;line-height:1.7;text-align:center;font-size:14px;font-weight:600;padding:10px}
+</style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="top-row">
-      <div class="logo">
-        <span class="logo-dot"></span>
-        <span>SaavnStream</span>
-        <span class="pill">v16</span>
-      </div>
-      <div class="actions-top">
-        <label class="btn teal">
-          + Vault MP3
-          <input id="mp3Input" type="file" accept="audio/*" multiple class="hidden" />
-        </label>
-      </div>
+<audio id="pAud" preload="auto" playsinline></audio>
+<audio id="fAud" crossorigin="anonymous" preload="auto" playsinline></audio>
+<input id="mp3Pick" type="file" accept="audio/*" multiple class="hide"/>
+
+<div class="app">
+<header class="top">
+  <div class="logo" onclick="goView('home')">S</div>
+  <div class="sw">
+    <input id="qIn" placeholder="Search Arijit, Karan Aujla, Rajasthani..." onfocus="goView('search')" oninput="onSearchInput(this.value)"/>
+    <button id="qClr" class="xb hide" onclick="clearSearch()">✕</button>
+  </div>
+  <button class="pill soft" onclick="openApiModal()">⚙ API</button>
+  <button class="pill" id="themeBtn" onclick="cycleTheme()">📄 Paper</button>
+</header>
+
+<main id="scroller">
+<section id="v-home">
+  <div class="sh">
+    <div><span class="pill soft" id="netPill">● Online • Audio-Only</span><h2 id="greet" style="margin-top:6px;font-size:20px">Trending Now</h2></div>
+    <div class="wr"><button class="pill ac" onclick="playSurprise()">Shuffle</button><button class="pill" onclick="pickMp3()">+ MP3</button></div>
+  </div>
+  <div id="vaultHome" class="hero hide">
+    <div class="sh"><div><h2>Offline Vault • Saved</h2><div class="mut" id="vaultSum">0 songs</div></div><div class="wr"><button class="pill" onclick="pickMp3()">+ Local MP3</button><button class="pill ac" onclick="playOfflineAll()">▶ Play All</button></div></div>
+    <div id="c-vault" class="row"></div>
+  </div>
+  <div class="hero">
+    <div class="sh">
+      <div style="min-width:0"><div class="wr"><h2>New Gaana • 2026</h2><span id="syncBadge" class="pill ok">LIVE SYNC</span></div><div class="mut" id="syncTs">Hindi, Punjabi &amp; Rajasthani • Tap Sync</div></div>
+      <div class="wr"><button class="pill" onclick="syncNew(true)">↻ Sync</button><button class="pill soft" onclick="openApiModal()">⚙ API</button><button class="pill soft" onclick="dlBatch(getNewFiltered())">⬇ All</button><button class="pill ac" onclick="playNewAll()">▶ Play</button></div>
     </div>
-    <div class="search-wrap">
-      <input id="qInput" type="search" placeholder="Search songs, Punjabi, Hindi, Haryanvi, Hollywood..." />
+    <div id="syncErr" class="ban hide"><span id="syncErrTxt"></span><div class="wr"><button class="pill warn" onclick="openApiModal()">API Settings</button><button class="pill" onclick="syncNew(true)">Retry</button></div></div>
+    <div class="row" style="margin-bottom:8px">
+      <button class="pill ac" id="nf-All" onclick="setNrFilter('All')">All Indian</button>
+      <button class="pill" id="nf-Hindi" onclick="setNrFilter('Hindi')">Hindi</button>
+      <button class="pill" id="nf-Punjabi" onclick="setNrFilter('Punjabi')">Punjabi</button>
+      <button class="pill" id="nf-Rajasthani" onclick="setNrFilter('Rajasthani')">Rajasthani</button>
+      <button class="pill" id="nf-Haryanvi" onclick="setNrFilter('Haryanvi')">Haryanvi</button>
     </div>
-    <div class="nav">
-      <button class="active" data-view="home">Home</button>
-      <button data-view="vault">In-App Vault</button>
-      <button data-view="fx">Bass & 8D</button>
+    <div id="c-new" class="row"></div>
+  </div>
+  <div class="sec"><div class="sh"><h2>Trending Today</h2><button class="pill soft" onclick="playCat('trending')">Play All</button></div><div id="c-trending" class="row"></div></div>
+  <div class="sec"><div class="sh"><h2>Punjabi Hits</h2><button class="pill soft" onclick="playCat('punjabi')">Play All</button></div><div id="c-punjabi" class="row"></div></div>
+  <div class="sec"><div class="sh"><h2>Arijit Romance</h2><button class="pill soft" onclick="playCat('arijit')">Play All</button></div><div id="c-arijit" class="row"></div></div>
+  <div class="sec"><div class="sh"><h2>Rajasthani &amp; Haryanvi</h2><button class="pill soft" onclick="playCat('regional')">Play All</button></div><div id="c-regional" class="row"></div></div>
+  <div class="sec"><div class="sh"><h2>90s &amp; Bhakti</h2><button class="pill soft" onclick="playCat('classic')">Play All</button></div><div id="c-classic" class="row"></div></div>
+</section>
+
+<section id="v-search" class="hide">
+  <div class="row" style="margin-bottom:10px">
+    <button class="pill" onclick="runSearch('Arijit Singh')">Arijit Singh</button>
+    <button class="pill" onclick="runSearch('Karan Aujla')">Karan Aujla</button>
+    <button class="pill" onclick="runSearch('Diljit Dosanjh')">Diljit Dosanjh</button>
+    <button class="pill" onclick="runSearch('Rajasthani 2026')">Rajasthani</button>
+    <button class="pill" onclick="runSearch('Haryanvi 2026')">Haryanvi</button>
+    <button class="pill" onclick="runSearch('Hanuman Chalisa')">Bhakti</button>
+  </div>
+  <div id="searchOut"></div>
+</section>
+
+<section id="v-lib" class="hide">
+  <div class="sh"><h2>My Library</h2><div class="wr"><button class="pill" onclick="pickMp3()">+ Local MP3</button><button class="pill ac" onclick="addToPlModal(null)">+ Playlist</button></div></div>
+  <div class="row" style="margin-bottom:10px">
+    <button class="pill ac" id="lt-vault" onclick="openLib('vault')">Offline Vault</button>
+    <button class="pill" id="lt-local" onclick="openLib('local')">Local MP3</button>
+    <button class="pill" id="lt-liked" onclick="openLib('liked')">Liked</button>
+    <button class="pill" id="lt-pl" onclick="openLib('pl')">Playlists</button>
+  </div>
+  <div id="libOut"></div>
+</section>
+
+<section id="v-jt" class="hide">
+  <div class="hero"><div class="sh"><div><h2>Free JioTunes</h2><div class="mut">Save caller tune bookmarks</div></div><button class="pill ac" onclick="openJtModal()">Set Current</button></div></div>
+  <div id="jtOut"></div>
+</section>
+</main>
+
+<div class="mini">
+  <div class="prog" onclick="seekBar(event)"><div id="mProg"></div></div>
+  <div class="mi">
+    <img id="mImg" alt=""/>
+    <div class="info" onclick="openFp(true)"><div class="t" id="mTitle">Select a song</div><div class="s"><span id="mArt">Audio-Only HD</span> • <span id="mTime">0:00 / 0:00</span></div></div>
+    <button class="ibtn" onclick="toggleLikeCur()" id="mLike">♡</button>
+    <button class="playb" onclick="togglePlay()" id="mPlay">▶</button>
+    <button class="ibtn" onclick="playNext(false)">⏭</button>
+  </div>
+</div>
+
+<nav>
+  <button id="n-home" class="on" onclick="goView('home')"><span>⌂</span>Home</button>
+  <button id="n-search" onclick="goView('search')"><span>⌕</span>Search</button>
+  <button id="n-lib" onclick="openLib('vault')"><span>♪</span>Library</button>
+  <button id="n-jt" onclick="goView('jt')"><span>☎</span>JioTunes</button>
+</nav>
+</div>
+
+<div id="fp" class="drw hide">
+  <div class="wr" style="justify-content:space-between;flex-wrap:nowrap;gap:8px">
+    <button class="ibtn" onclick="openFp(false)">⌄</button>
+    <div class="tabs">
+      <button id="ft-now" class="on" onclick="fpTab('now')">Playing</button>
+      <button id="ft-q" onclick="fpTab('q')">Queue</button>
+      <button id="ft-lyr" onclick="fpTab('lyr')">Lyrics</button>
+      <button id="ft-dsp" onclick="fpTab('dsp')">Bass &amp; 8D</button>
+    </div>
+    <button class="ibtn" onclick="addToPlModal(S.cur&&S.cur.id)">＋</button>
+  </div>
+  <div id="fp-now">
+    <div style="text-align:center;margin-top:10px"><span class="pill soft" id="fpBadge">Audio-Only • No YouTube</span></div>
+    <img id="fpImg" class="fart" alt=""/>
+    <div style="text-align:center"><div id="fpTitle" style="font-size:18px;font-weight:900">Select a song</div><div id="fpArt" class="mut" style="margin-top:3px">—</div></div>
+    <div style="margin-top:12px">
+      <input id="fpSeek" type="range" min="0" max="100" step="0.1" value="0" oninput="seekFrac(this.value/100)"/>
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700" class="mut"><span id="fpNow">0:00</span><span id="fpTot">0:00</span></div>
+    </div>
+    <div class="crow">
+      <button class="ibtn" id="shufBtn" onclick="toggleShuffle()">⇄</button>
+      <button class="ibtn" onclick="playPrev()">⏮</button>
+      <button class="bplay" id="fpPlay" onclick="togglePlay()">▶</button>
+      <button class="ibtn" onclick="playNext(false)">⏭</button>
+      <button class="ibtn" id="repBtn" onclick="cycleRepeat()">↻</button>
+    </div>
+    <div class="wr" style="justify-content:center">
+      <button class="pill" id="chipBass" onclick="quickBass()">Bass: OFF</button>
+      <button class="pill" id="chip8d" onclick="quick8d()">8D: OFF</button>
+      <button class="pill" onclick="dlSong(S.cur&&S.cur.id)">⬇ Save</button>
+      <button class="pill" onclick="openJtModal()">☎ JioTune</button>
+      <button class="pill soft" id="chipAuto" onclick="toggleAuto()">Auto: ON</button>
     </div>
   </div>
-
-  <main>
-    <section id="view-home">
-      <div class="sec-head">
-        <div class="sec-title">New Releases</div>
-        <div class="sec-sub" id="statusLabel">80% Indian • 20% Hollywood</div>
-      </div>
-      <div class="h-row" id="newReleasesRow"></div>
-
-      <div class="sec-head">
-        <div class="sec-title">Trending Songs</div>
-        <div class="sec-sub" id="countLabel">0 tracks</div>
-      </div>
-      <div class="song-list" id="trendingList"></div>
-    </section>
-
-    <section id="view-vault" class="hidden">
-      <div class="panel">
-        <div class="sec-head" style="margin-top:0;">
-          <div class="sec-title">In-App Offline Vault</div>
-          <button class="btn" onclick="clearVault()">Clear</button>
-        </div>
-        <div class="note" id="vaultStats">Loading vault...</div>
-        <div class="note" style="margin-top:4px;">Songs sirf app ke IndexedDB me save hote hain; phone ki Downloads/gallery me copy nahi jaate.</div>
-      </div>
-      <div class="song-list" id="vaultList"></div>
-    </section>
-
-    <section id="view-fx" class="hidden">
-      <div class="panel">
-        <div class="sec-title" style="margin-bottom:10px;">Audio FX (Distortion-Free)</div>
-        <div class="slider-box">
-          <label><span>Bass Boost</span><span id="bassText">4 dB</span></label>
-          <input id="bassRange" type="range" min="0" max="12" value="4" />
-        </div>
-        <div class="slider-box">
-          <label><span>8D Rotation Speed</span><span id="spdText">0.12 Hz</span></label>
-          <input id="spdRange" type="range" min="2" max="35" value="12" />
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn teal" id="btn8d" onclick="toggle8D()">8D Surround: OFF</button>
-          <button class="btn" onclick="resetFx()">Reset</button>
-          <button class="btn" onclick="syncBridge()">Sync BT / Notif</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="dock">
-    <div class="dock-top">
-      <div style="min-width:0;flex:1;">
-        <div class="song-title" id="dockTitle">Select a song or add Vault MP3</div>
-        <div class="song-artist" id="dockArtist">SaavnStream HD v16</div>
-      </div>
-      <div class="dock-btns">
-        <button class="btn" onclick="prevSong()">Prev</button>
-        <button class="btn teal" id="dockPlay" onclick="togglePlay()">Play</button>
-        <button class="btn" onclick="nextSong()">Next</button>
+  <div id="fp-q" class="hide" style="margin-top:12px"></div>
+  <div id="fp-lyr" class="hide" style="margin-top:12px"><div class="box"><div id="lyrHead" style="font-weight:800;text-align:center"></div><div id="lyrBody" class="lyr mut"></div></div></div>
+  <div id="fp-dsp" class="hide" style="margin-top:12px">
+    <div class="box">
+      <div class="sh"><strong>🎧 8D Surround (Anti-Buzz)</strong><span class="pill" id="d8Pill">OFF</span></div>
+      <div class="g3"><button class="chip on" id="d8-off" onclick="set8d('off')">Off</button><button class="chip" id="d8-smooth" onclick="set8d('smooth')">8D Smooth</button><button class="chip" id="d8-hall" onclick="set8d('hall')">8D Hall</button></div>
+      <div class="orb"><i id="orbDot"></i></div>
+      <div class="g3" style="margin-bottom:8px"><button class="chip" id="sp-006" onclick="set8dSpd(0.06)">Slow</button><button class="chip on" id="sp-010" onclick="set8dSpd(0.10)">Normal</button><button class="chip" id="sp-016" onclick="set8dSpd(0.16)">Fast</button></div>
+      <div class="mut">8D Width: <b id="wLbl">80%</b></div>
+      <input type="range" id="wSld" min="40" max="90" step="5" value="80" oninput="set8dW(this.value)"/>
+    </div>
+    <div class="box">
+      <div class="sh"><strong>🔊 Deep Bass Boost (Limiter)</strong><span class="pill" id="bPill">0 dB</span></div>
+      <div class="g4" style="margin-bottom:8px"><button class="chip on" id="bp-0" onclick="setBass(0)">Off</button><button class="chip" id="bp-4" onclick="setBass(4)">Warm</button><button class="chip" id="bp-8" onclick="setBass(8)">Deep</button><button class="chip" id="bp-12" onclick="setBass(12)">DJ +12</button></div>
+      <input type="range" id="bSld" min="0" max="12" step="1" value="0" oninput="setBass(this.value)"/>
+      <div class="g3" style="margin-top:8px"><button class="chip" id="bf-60" onclick="setBassHz(60)">60 Hz</button><button class="chip on" id="bf-90" onclick="setBassHz(90)">90 Hz</button><button class="chip" id="bf-120" onclick="setBassHz(120)">120 Hz</button></div>
+      <div id="corsNote" class="ban hide"><span>Online stream CORS blocked — Download/Local MP3 par Bass/8D chalega.</span><button class="pill warn" onclick="dlSong(S.cur&&S.cur.id)">⬇ Download</button></div>
+    </div>
+    <div class="box">
+      <div class="sh"><strong>5-Band EQ</strong><div class="wr"><button class="pill soft" onclick="eqPreset('bass')">Bass+</button><button class="pill" onclick="eqPreset('bolly')">Bolly</button><button class="pill" onclick="eqPreset('flat')">Flat</button></div></div>
+      <div class="g5">
+        <div><input type="range" min="-12" max="12" value="0" id="eq0" oninput="setEq(0,this.value)"/><span class="mut">60</span></div>
+        <div><input type="range" min="-12" max="12" value="0" id="eq1" oninput="setEq(1,this.value)"/><span class="mut">230</span></div>
+        <div><input type="range" min="-12" max="12" value="0" id="eq2" oninput="setEq(2,this.value)"/><span class="mut">910</span></div>
+        <div><input type="range" min="-12" max="12" value="0" id="eq3" oninput="setEq(3,this.value)"/><span class="mut">3.6k</span></div>
+        <div><input type="range" min="-12" max="12" value="0" id="eq4" oninput="setEq(4,this.value)"/><span class="mut">14k</span></div>
       </div>
     </div>
-    <input id="dockSeek" class="dock-seek" type="range" min="0" max="100" value="0" />
+    <div class="box">
+      <div class="sh"><strong>Volume / Loud Boost</strong><span id="vLbl" class="bok">100%</span></div>
+      <input type="range" id="vSld" min="0" max="125" value="100" oninput="setVol(this.value)"/>
+      <div class="sh" style="margin-top:10px"><strong>Speed</strong><span id="spdLbl" class="mut">1.0x</span></div>
+      <div class="g4"><button class="chip" onclick="setSpd(0.8)">0.8x</button><button class="chip on" onclick="setSpd(1)">1.0x</button><button class="chip" onclick="setSpd(1.25)">1.25x</button><button class="chip" onclick="setSpd(1.5)">1.5x</button></div>
+      <div class="sh" style="margin-top:10px"><strong>Sleep Timer</strong><span id="slpLbl" class="mut">Off</span></div>
+      <div class="g4"><button class="chip" onclick="setSleep(0)">Off</button><button class="chip" onclick="setSleep(15)">15m</button><button class="chip" onclick="setSleep(30)">30m</button><button class="chip" onclick="setSleep(60)">60m</button></div>
+    </div>
+    <div class="box">
+      <div class="sh"><strong>Theme</strong><span id="thmLbl" class="mut">Paper</span></div>
+      <div class="g3"><button class="chip" id="th-light" onclick="setTheme('light')">Light</button><button class="chip on" id="th-paper" onclick="setTheme('paper')">📄 Paper</button><button class="chip" id="th-dark" onclick="setTheme('dark')">Dark</button></div>
+      <div class="mut" id="diagBox" style="margin-top:8px">Engine ready</div>
+    </div>
   </div>
+</div>
 
-  <audio id="player" crossorigin="anonymous"></audio>
+<div id="apiModal" class="mod hide" onclick="closeApi()">
+  <div class="mc" onclick="event.stopPropagation()">
+    <div class="sh"><h2>⚙ API Server &amp; Mirrors</h2><button class="ibtn" onclick="closeApi()">✕</button></div>
+    <div id="uriWarn" class="ban hide"><span>⚠ Local URI (<b id="uriProto">content://</b>): Browser ya Ad-Blocker CORS rok sakta hai. APK ya HTTPS (GitHub Pages) par best chalega.</span></div>
+    <div class="mut">Custom JioSaavn API Base URL (Cloudflare Worker / Flask / sumitkolhe):</div>
+    <input id="apiIn" class="inp" type="url" placeholder="https://your-worker.workers.dev/api"/>
+    <div class="wr" style="margin-bottom:10px">
+      <button class="pill ac" onclick="saveApi()">Save &amp; Sync</button>
+      <button class="pill soft" onclick="testMirrors()">Test Mirrors</button>
+      <button class="pill" onclick="resetApi()">Reset</button>
+      <button class="pill err" onclick="clearSyncCache()">Clear Cache</button>
+    </div>
+    <div id="mirList"></div>
+  </div>
+</div>
 
-  <script>
-    const DB_NAME = "SaavnV16Vault";
-    const STORE = "songs";
-    const CATALOG = [
-      { id: "c1", title: "Softly", artist: "Karan Aujla • Punjabi", tag: "IN", grad: "linear-gradient(135deg,#0f2027,#2c5364)", blob: null },
-      { id: "c2", title: "52 Bars", artist: "Karan Aujla • Punjabi", tag: "IN", grad: "linear-gradient(135deg,#134e5e,#71b280)", blob: null },
-      { id: "c3", title: "Desi Kalakaar", artist: "Yo Yo Honey Singh • Hindi", tag: "IN", grad: "linear-gradient(135deg,#232526,#414345)", blob: null },
-      { id: "c4", title: "52 Gaj Ka Daman", artist: "Renuka Panwar • Haryanvi", tag: "IN", grad: "linear-gradient(135deg,#1f4037,#99f2c8)", blob: null },
-      { id: "c5", title: "Blinding Lights", artist: "The Weeknd • Pop", tag: "US", grad: "linear-gradient(135deg,#141e30,#243b55)", blob: null },
-      { id: "c6", title: "As It Was", artist: "Harry Styles • Pop", tag: "US", grad: "linear-gradient(135deg,#2b5876,#4e4376)", blob: null }
-    ];
+<div id="jtModal" class="mod hide" onclick="this.classList.add('hide')">
+  <div class="mc" onclick="event.stopPropagation()">
+    <div class="sh"><h2>Set Free JioTune</h2><button class="ibtn" onclick="el('jtModal').classList.add('hide')">✕</button></div>
+    <div id="jtSongLbl" style="font-weight:800;margin-bottom:6px"></div>
+    <input id="jtNum" class="inp" type="tel" maxlength="10" placeholder="10-digit Jio mobile number"/>
+    <div class="wr" style="margin-top:8px"><button class="pill ac" onclick="saveJt()">Set JioTune</button><button class="pill" onclick="previewJt()">30s Preview</button></div>
+  </div>
+</div>
 
-    let db = null;
-    let vault = [];
-    let queue = [...CATALOG];
-    let curIdx = -1;
-    let audioCtx, srcNode, bassNode, panNode, panTimer, panPhase = 0;
-    let on8D = false;
+<div id="plModal" class="mod hide" onclick="this.classList.add('hide')">
+  <div class="mc" onclick="event.stopPropagation()">
+    <div class="sh"><h2>Add to Playlist</h2><button class="ibtn" onclick="el('plModal').classList.add('hide')">✕</button></div>
+    <div class="wr" style="flex-wrap:nowrap"><input id="plName" class="inp" placeholder="New playlist name..."/><button class="pill ac" onclick="createPl()">Create</button></div>
+    <div id="plPick" style="margin-top:8px"></div>
+  </div>
+</div>
 
-    const player = document.getElementById("player");
-    const dockPlay = document.getElementById("dockPlay");
-    const dockSeek = document.getElementById("dockSeek");
+<div id="toast" class="toast hide"></div>
 
-    function openVaultDB() {
-      return new Promise((res, rej) => {
-        const r = indexedDB.open(DB_NAME, 1);
-        r.onupgradeneeded = (e) => {
-          const d = e.target.result;
-          if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: "id" });
-        };
-        r.onsuccess = () => { db = r.result; res(db); };
-        r.onerror = () => rej(r.error);
-      });
-    }
-
-    async function refreshVault() {
-      await openVaultDB();
-      return new Promise((res) => {
-        const tx = db.transaction(STORE, "readonly");
-        const req = tx.objectStore(STORE).getAll();
-        req.onsuccess = () => {
-          vault = req.result || [];
-          queue = [...vault, ...CATALOG];
-          renderAll();
-          updateVaultStats();
-          res();
-        };
-      });
-    }
-
-    function putVaultSong(item) {
-      return new Promise((res, rej) => {
-        const tx = db.transaction(STORE, "readwrite");
-        const req = tx.objectStore(STORE).put(item);
-        req.onsuccess = () => res();
-        req.onerror = () => rej(req.error);
-      });
-    }
-
-    function delVaultSong(id) {
-      return new Promise((res) => {
-        const tx = db.transaction(STORE, "readwrite");
-        const req = tx.objectStore(STORE).delete(id);
-        req.onsuccess = () => res();
-      });
-    }
-
-    async function clearVault() {
-      const tx = db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).clear();
-      tx.oncomplete = () => refreshVault();
-    }
-
-    async function updateVaultStats() {
-      const bytes = vault.reduce((a, b) => a + (b.size || (b.blob ? b.blob.size : 0)), 0);
-      const mb = (bytes / (1024 * 1024)).toFixed(1);
-      const gb = (bytes / (1024 * 1024 * 1024)).toFixed(2);
-      let qInfo = "";
-      if (navigator.storage && navigator.storage.estimate) {
-        try {
-          const e = await navigator.storage.estimate();
-          qInfo = ` • Quota: ${((e.usage || 0) / (1024 ** 3)).toFixed(2)} / ${((e.quota || 0) / (1024 ** 3)).toFixed(1)} GB`;
-        } catch (_) {}
-      }
-      document.getElementById("vaultStats").textContent = `${vault.length} songs saved in app • ${mb} MB (${gb} GB)${qInfo}`;
-    }
-
-    document.querySelectorAll(".nav button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const v = btn.dataset.view;
-        ["home", "vault", "fx"].forEach(id => {
-          document.getElementById("view-" + id).classList.toggle("hidden", id !== v);
-        });
-      });
-    });
-
-    document.getElementById("mp3Input").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      document.getElementById("statusLabel").textContent = `Saving ${files.length}...`;
-      for (const f of files) {
-        await putVaultSong({
-          id: "v_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          title: f.name.replace(/\.[^/.]+$/, ""),
-          artist: "In-App Vault • Offline",
-          tag: "MP3",
-          size: f.size,
-          grad: "linear-gradient(135deg,#159a8c,#0f2027)",
-          blob: f
-        });
-      }
-      await refreshVault();
-      document.getElementById("statusLabel").textContent = "Saved in Vault";
-      playAt(0);
-    });
-
-    document.getElementById("qInput").addEventListener("input", renderAll);
-
-    function filteredQueue() {
-      const q = document.getElementById("qInput").value.trim().toLowerCase();
-      if (!q) return queue;
-      return queue.filter(s => s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q));
-    }
-
-    function renderAll() {
-      const list = filteredQueue();
-      document.getElementById("countLabel").textContent = `${list.length} tracks`;
-
-      document.getElementById("newReleasesRow").innerHTML = list.slice(0, 6).map(s => {
-        const idx = queue.indexOf(s);
-        return `<div class="tile" onclick="playAt(${idx})">
-          <div class="thumb" style="background:${s.grad}">${esc(s.tag)}</div>
-          <div class="tile-title">${esc(s.title)}</div>
-          <div class="tile-sub">${esc(s.artist)}</div>
-        </div>`;
-      }).join("");
-
-      document.getElementById("trendingList").innerHTML = list.map(s => {
-        const idx = queue.indexOf(s);
-        return `<div class="song-row" onclick="playAt(${idx})">
-          <div class="mini-art" style="background:${s.grad}">${esc(s.tag)}</div>
-          <div class="song-meta">
-            <div class="song-title">${esc(s.title)}</div>
-            <div class="song-artist">${esc(s.artist)}</div>
-          </div>
-          <span class="btn">${s.blob ? "Play" : "Add"}</span>
-        </div>`;
-      }).join("");
-
-      document.getElementById("vaultList").innerHTML = vault.map(s => {
-        const idx = queue.indexOf(s);
-        const mb = ((s.size || (s.blob ? s.blob.size : 0)) / (1024 * 1024)).toFixed(1);
-        return `<div class="song-row" onclick="playAt(${idx})">
-          <div class="mini-art" style="background:${s.grad}">MP3</div>
-          <div class="song-meta">
-            <div class="song-title">${esc(s.title)}</div>
-            <div class="song-artist">${mb} MB • In-App Vault</div>
-          </div>
-          <button class="btn" onclick="event.stopPropagation();removeSong('${s.id}')">Del</button>
-        </div>`;
-      }).join("") || '<div class="note">Vault khali hai. + Vault MP3 se songs add karein.</div>';
-    }
-
-    async function removeSong(id) {
-      await delVaultSong(id);
-      await refreshVault();
-    }
-
-    function ensureFx() {
-      if (audioCtx) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new Ctx();
-      srcNode = audioCtx.createMediaElementSource(player);
-      bassNode = audioCtx.createBiquadFilter();
-      bassNode.type = "lowshelf";
-      bassNode.frequency.value = 175;
-      bassNode.gain.value = Number(document.getElementById("bassRange").value);
-      panNode = audioCtx.createStereoPanner();
-      srcNode.connect(bassNode);
-      bassNode.connect(panNode);
-      panNode.connect(audioCtx.destination);
-    }
-
-    function toggle8D() {
-      on8D = !on8D;
-      document.getElementById("btn8d").textContent = `8D Surround: ${on8D ? "ON" : "OFF"}`;
-      clearInterval(panTimer);
-      if (on8D) {
-        ensureFx();
-        panTimer = setInterval(() => {
-          const spd = Number(document.getElementById("spdRange").value) / 100;
-          panPhase += spd;
-          if (panNode) panNode.pan.value = Math.sin(panPhase) * 0.8;
-        }, 50);
-      } else if (panNode) {
-        panNode.pan.value = 0;
-      }
-    }
-
-    function resetFx() {
-      on8D = false;
-      clearInterval(panTimer);
-      document.getElementById("bassRange").value = 0;
-      document.getElementById("spdRange").value = 12;
-      document.getElementById("bassText").textContent = "0 dB";
-      document.getElementById("btn8d").textContent = "8D Surround: OFF";
-      if (bassNode) bassNode.gain.value = 0;
-      if (panNode) panNode.pan.value = 0;
-    }
-
-    document.getElementById("bassRange").addEventListener("input", e => {
-      const v = Number(e.target.value);
-      document.getElementById("bassText").textContent = `${v} dB`;
-      ensureFx();
-      if (bassNode) bassNode.gain.value = v;
-    });
-
-    document.getElementById("spdRange").addEventListener("input", e => {
-      document.getElementById("spdText").textContent = `${(Number(e.target.value) / 100).toFixed(2)} Hz`;
-    });
-
-    function playAt(idx) {
-      const s = queue[idx];
-      if (!s) return;
-      curIdx = idx;
-      document.getElementById("dockTitle").textContent = s.title;
-      document.getElementById("dockArtist").textContent = s.artist;
-      if (!s.blob) {
-        document.getElementById("mp3Input").click();
-        return;
-      }
-      ensureFx();
-      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-      if (player.src && player.src.startsWith("blob:")) URL.revokeObjectURL(player.src);
-      player.src = URL.createObjectURL(s.blob);
-      player.play().then(() => {
-        dockPlay.textContent = "Pause";
-        pushBridge(s, true);
-      });
-    }
-
-    function togglePlay() {
-      if (curIdx === -1 && vault.length) { playAt(0); return; }
-      if (!player.src) { document.getElementById("mp3Input").click(); return; }
-      if (player.paused) {
-        ensureFx();
-        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-        player.play().then(() => { dockPlay.textContent = "Pause"; pushBridge(queue[curIdx], true); });
-      } else {
-        player.pause();
-        dockPlay.textContent = "Play";
-        pushBridge(queue[curIdx], false);
-      }
-    }
-
-    function nextSong() {
-      const playable = queue.filter(s => s.blob);
-      if (!playable.length) return;
-      const i = playable.indexOf(queue[curIdx]);
-      playAt(queue.indexOf(playable[(i + 1) % playable.length]));
-    }
-
-    function prevSong() {
-      const playable = queue.filter(s => s.blob);
-      if (!playable.length) return;
-      const i = playable.indexOf(queue[curIdx]);
-      playAt(queue.indexOf(playable[(i - 1 + playable.length) % playable.length]));
-    }
-
-    player.addEventListener("timeupdate", () => {
-      if (!player.duration) return;
-      dockSeek.value = Math.floor((player.currentTime / player.duration) * 100);
-    });
-    player.addEventListener("ended", nextSong);
-    dockSeek.addEventListener("input", () => {
-      if (!player.duration) return;
-      player.currentTime = (Number(dockSeek.value) / 100) * player.duration;
-    });
-
-    function pushBridge(s, playing) {
-      try {
-        if (window.SaavnNativeBridge) {
-          if (s && window.SaavnNativeBridge.onTrackChange) {
-            window.SaavnNativeBridge.onTrackChange(JSON.stringify({ title: s.title, artist: s.artist }));
-          }
-          if (window.SaavnNativeBridge.onPlaybackState) {
-            window.SaavnNativeBridge.onPlaybackState(!!playing, Math.floor((player.currentTime || 0) * 1000), Math.floor((player.duration || 0) * 1000));
-          }
-        }
-      } catch (_) {}
-    }
-
-    function syncBridge() { pushBridge(queue[curIdx] || { title: "SaavnStream HD v16", artist: "Background Audio Active" }, !player.paused); }
-
-    window.WebToApkOnMediaAction = function(action) {
-      if (action === "play" && player.paused) togglePlay();
-      else if (action === "pause" && !player.paused) togglePlay();
-      else if (action === "next") nextSong();
-      else if (action === "prev") prevSong();
-    };
-
-    function esc(v) {
-      return String(v).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
-
-    refreshVault();
-  </script>
-</body>
-</html>
+<script>
+const COVER='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#1FA394"/><circle cx="150" cy="135" r="54" fill="rgba(255,255,255,.18)"/><circle cx="150" cy="135" r="18" fill="#0D1017"/><text x="150" y="232" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="800" font-size="24">SaavnStream</text></svg>');
+const el=id=>document.getElementById(id),mem=new Map();
+const st={get:k=>{try{const v=localStorage.getItem(k);return v!==null?v:(mem.get(k)??null)}catch{return mem.get(k)??null}},set:(k,v)=>{mem.set(k,String(v));try{localStorage.setItem(k,String(v))}catch{}},del:k=>{mem.delete(k);try{localStorage.removeItem(k)}catch{}}};
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
+const fmt=s=>{s=Math.floor(Number(s)||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmtB=b=>{b=Number(b)||0;return b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2
